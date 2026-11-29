@@ -59,14 +59,14 @@
   }
   h1,h2,h3,.disp{font-family:"Archivo", system-ui, sans-serif;letter-spacing:-.01em}
   button{font-family:inherit;cursor:pointer;min-height:44px}
-  .wrap{max-width:980px;margin:0 auto;padding:0 18px 64px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 84px}
 
   /* ---------- Bandeau haut ---------- */
   .topbar{
     background:var(--green-dark);color:#fff;
   }
   @media (prefers-color-scheme: dark){ .topbar{background:#0d2c1a} }
-  .topbar-in{max-width:980px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .topbar-in{max-width:920px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:11px;font-family:"Archivo",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.01em}
   .brand-mark{
     width:38px;height:38px;border-radius:9px;background:#fff;color:var(--green-dark);
@@ -77,7 +77,7 @@
   .topbar .dest strong{display:block;font-size:14.5px}
 
   /* ---------- Intro ---------- */
-  .intro{padding:34px 0 8px}
+  .intro{padding:52px 0 10px}
   .intro h1{font-size:clamp(30px,5.4vw,46px);line-height:1.08;margin:0 0 12px;font-weight:900}
   .intro h1 .hl{color:var(--green)}
   .intro p.lead{font-size:clamp(17px,2.6vw,20px);color:var(--ink-2);margin:0;max-width:46em}
@@ -89,7 +89,7 @@
   .fictif svg{flex:none;margin-top:2px}
 
   /* ---------- Étapes ---------- */
-  .steps{display:flex;gap:8px;margin:26px 0 6px;flex-wrap:wrap}
+  .steps{display:flex;gap:8px;margin:34px 0 10px;flex-wrap:wrap}
   .step{
     flex:1 1 200px;display:flex;align-items:center;gap:11px;
     background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;
@@ -113,28 +113,28 @@
     html{scroll-behavior:auto}
   }
   .role-banner{
-    margin-top:22px;background:var(--green);color:#fff;border-radius:var(--radius);
-    padding:22px 24px;box-shadow:var(--shadow);
+    margin-top:26px;background:var(--green);color:#fff;border-radius:var(--radius);
+    padding:30px 32px;box-shadow:var(--shadow);
   }
   @media (prefers-color-scheme: dark){ .role-banner{background:#14532d} }
   .role-banner .vous{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(24px,4.4vw,34px);line-height:1.15;margin:0 0 6px}
   .role-banner p{margin:0;font-size:17px;opacity:.95;max-width:44em}
   .mission{
-    margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:16px 20px;display:flex;gap:14px;align-items:flex-start;
+    margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 22px;display:flex;gap:14px;align-items:flex-start;
   }
   .mission svg{flex:none;margin-top:3px;color:var(--green)}
   .mission p{margin:0}
   .mission strong{color:var(--green)}
-  .counter{margin:20px 0 12px;font-weight:700;font-size:16px;color:var(--ink-2)}
+  .counter{margin:30px 0 16px;font-weight:700;font-size:16px;color:var(--ink-2)}
   .counter b{color:var(--ink)}
 
   /* ---------- Cartes candidats / agents ---------- */
-  .cards{display:grid;grid-template-columns:1fr;gap:18px}
+  .cards{display:grid;grid-template-columns:1fr;gap:24px}
   @media (min-width:760px){ .cards{grid-template-columns:repeat(3,1fr)} .cards.pay{grid-template-columns:1fr} }
   .card{
     background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
-    padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow);
+    padding:26px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow);
     transition:border-color .3s;
   }
   .card.ok{border-color:var(--green)}
@@ -190,12 +190,10 @@
   .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .45s ease}
 
   /* Verdict */
-  .verdict{display:none;border-radius:10px;padding:14px 16px;font-size:15.5px}
+  .verdict{display:none;border-radius:10px;padding:20px 22px;font-size:17px;line-height:1.5}
   .verdict.on{display:block}
-  .verdict .v-head{display:flex;gap:10px;align-items:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:18px;margin-bottom:6px}
+  .verdict .v-head{display:flex;gap:10px;align-items:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:21px;margin-bottom:8px}
   .verdict p{margin:0}
-  .verdict ul{margin:8px 0 0;padding-left:19px}
-  .verdict li{margin:3px 0}
   .verdict.good{background:var(--green-soft);border:1.5px solid var(--green)}
   .verdict.good .v-head{color:var(--green)}
   .verdict.bad{background:var(--red-soft);border:1.5px solid var(--red)}
@@ -204,7 +202,7 @@
   /* ---------- Phase paie ---------- */
   .paycard{
     background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
-    padding:20px;box-shadow:var(--shadow);transition:border-color .3s;
+    padding:26px;box-shadow:var(--shadow);transition:border-color .3s;
   }
   .paycard.ok{border-color:var(--green)}
   .paycard.ko{border-color:var(--red)}
@@ -216,25 +214,15 @@
   .amount .lbl{font-size:13px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
   .amount .val{font-family:"Archivo",sans-serif;font-weight:800;font-size:21px}
   .amount .val small{font-size:14px;font-weight:600;color:var(--ink-2)}
-  .compare{display:grid;gap:12px;margin-top:16px}
-  @media (min-width:640px){ .compare{grid-template-columns:1fr auto 1fr;align-items:stretch} }
-  .idbox{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--surface-2)}
-  .idbox h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-family:"Archivo",sans-serif}
-  .idbox dl{margin:0;display:grid;gap:4px;font-size:15px}
-  .idbox dl div{display:flex;justify-content:space-between;gap:10px}
-  .idbox dt{color:var(--ink-2)}
-  .idbox dd{margin:0;font-weight:600;text-align:right}
-  .idbox dd.diff{color:var(--red);background:var(--red-soft);border-radius:5px;padding:0 6px;margin-right:-6px}
-  .vs{align-self:center;justify-self:center;font-family:"Archivo",sans-serif;font-weight:900;color:var(--ink-2);
-     width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--surface);font-size:14px}
-  .pay-actions{margin-top:16px}
+  .pay-note{margin:16px 0 0;color:var(--ink-2);font-size:16px}
+  .pay-actions{margin-top:18px}
   .pay-actions .btn{width:auto;padding:12px 22px}
   @media (max-width:639px){ .pay-actions .btn{width:100%} .amount{text-align:left} }
 
   /* ---------- Passage d'étape / bilan ---------- */
   .next-box{
-    display:none;margin-top:24px;background:var(--surface);border:1.5px solid var(--green);border-radius:var(--radius);
-    padding:22px 24px;box-shadow:var(--shadow);
+    display:none;margin-top:34px;background:var(--surface);border:1.5px solid var(--green);border-radius:var(--radius);
+    padding:28px 30px;box-shadow:var(--shadow);
   }
   .next-box.on{display:block;animation:fadein .35s ease}
   .next-box h3{margin:0 0 6px;font-size:21px}
@@ -284,7 +272,7 @@
 
   <section class="intro">
     <h1>L'agent public, <span class="hl">du recrutement au salaire</span></h1>
-    <p class="lead">Une seule question, à deux moments de la vie d'un agent : <strong>est-ce bien la bonne personne, avec les bons papiers ?</strong> Vous allez le vérifier vous-même, en deux minutes — d'abord à l'embauche, puis au moment de payer le salaire.</p>
+    <p class="lead">Une personne arrive, on vérifie, ça passe ou ça bloque. Suivez l'histoire en deux minutes — d'abord à l'embauche, puis au moment de payer le salaire.</p>
     <div class="fictif">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
       <span>Démonstration : tous les noms, diplômes, numéros et montants sont entièrement fictifs.</span>
@@ -301,12 +289,12 @@
   <section class="screen on" id="screen1">
     <div class="role-banner">
       <p class="vous">Vous êtes le recruteur.</p>
-      <p>Trois candidats postulent à un poste d'agent comptable. Chacun présente un diplôme. L'un d'eux est faux — à l'œil nu, impossible à voir. Vérifiez chaque dossier : GuiTrust interroge le registre officiel des diplômes, en quelques secondes.</p>
+      <p>Trois candidats postulent à un poste d'agent comptable. Chacun présente un diplôme. L'un d'eux est faux — à l'œil nu, impossible à voir. À vous de vérifier chaque dossier.</p>
     </div>
 
     <div class="mission">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg>
-      <p><strong>Votre mission :</strong> cliquez sur « Vérifier ce diplôme » pour chaque candidat. Sans vérification, un faux diplôme peut passer — et l'État recrute quelqu'un qui n'a pas la qualification.</p>
+      <p><strong>Votre mission :</strong> cliquez sur « Vérifier ce diplôme » pour chaque candidat.</p>
     </div>
 
     <p class="counter" id="counter1">Dossiers vérifiés : <b>0 / 3</b></p>
@@ -315,8 +303,8 @@
 
     <div class="next-box" id="next1">
       <h3>Résultat du recrutement</h3>
-      <p>Sur 3 dossiers : <strong>2 diplômes authentiques</strong>, <strong>1 faux diplôme détecté avant l'embauche</strong>. Le candidat honnête garde sa chance, l'État évite de recruter sur un mensonge — et tout cela en quelques secondes par dossier, là où une vérification papier prend des semaines.</p>
-      <p>Les deux candidats retenus sont embauchés. Leur identité vérifiée est enregistrée une fois. Elle va servir à nouveau, au moment du salaire…</p>
+      <p>Sur 3 dossiers : <strong>2 diplômes authentiques</strong>, <strong>1 faux diplôme détecté avant l'embauche</strong>. Le candidat honnête garde sa chance, l'État évite de recruter sur un mensonge.</p>
+      <p>Les deux candidats retenus sont embauchés. On les retrouve au moment du salaire…</p>
       <button class="btn big" id="goStep2">Continuer : le jour de paie
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
@@ -327,12 +315,12 @@
   <section class="screen" id="screen2">
     <div class="role-banner">
       <p class="vous">Vous êtes le payeur.</p>
-      <p>Fin du mois : trois salaires à verser. Avant de payer, GuiTrust compare l'identité de la personne qui se présente avec l'identité vérifiée le jour de l'embauche. Si ça ne correspond pas, le paiement ne part pas.</p>
+      <p>Fin du mois : trois salaires à verser. Avant de payer, on vérifie que la personne qui se présente est bien celle qui a été embauchée. Si ce n'est pas elle, le paiement ne part pas.</p>
     </div>
 
     <div class="mission">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6.5 9.5h.01M17.5 15.5h.01"/></svg>
-      <p><strong>Votre mission :</strong> pour chaque agent, cliquez sur « Vérifier l'identité et payer ». Un salaire ne doit partir que vers une personne réelle, dont l'identité correspond à celle de l'embauche.</p>
+      <p><strong>Votre mission :</strong> pour chaque agent, cliquez sur « Vérifier et payer ».</p>
     </div>
 
     <p class="counter" id="counter2">Salaires traités : <b>0 / 3</b></p>
@@ -341,7 +329,7 @@
 
     <div class="next-box" id="next2">
       <h3>Résultat de la paie</h3>
-      <p>Sur 3 salaires : <strong>2 payés normalement</strong>, aux bonnes personnes. <strong>1 salaire bloqué</strong> : l'identité présentée ne correspondait pas à l'identité vérifiée à l'embauche. L'argent n'est pas perdu ni volé — il est <strong>retenu et le dossier part en contrôle</strong>, jusqu'à ce que la vraie personne soit confirmée.</p>
+      <p>Sur 3 salaires : <strong>2 payés normalement</strong>, aux bonnes personnes. <strong>1 salaire bloqué</strong> : ce n'était pas la bonne personne. L'argent n'est pas perdu ni volé — il est <strong>retenu, en attendant la vraie personne</strong>.</p>
       <button class="btn big" id="goStep3">Voir le bilan de la démo
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
@@ -355,7 +343,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="n">3</div><div class="t">diplômes vérifiés en quelques secondes chacun</div></div>
+      <div class="stat"><div class="n">3</div><div class="t">diplômes vérifiés, en quelques secondes chacun</div></div>
       <div class="stat"><div class="n r">1</div><div class="t">faux diplôme arrêté avant l'embauche</div></div>
       <div class="stat"><div class="n g">2</div><div class="t">salaires payés aux bonnes personnes</div></div>
       <div class="stat"><div class="n r">1</div><div class="t">salaire bloqué — 2 450 000 GNF protégés ce mois-ci</div></div>
@@ -363,10 +351,9 @@
 
     <div class="explain">
       <h3>Ce que vous venez de voir</h3>
-      <p class="notaire"><strong>GuiTrust, c'est le notaire du numérique.</strong> Un notaire ne garde pas votre maison : il certifie que la vente est vraie. GuiTrust fait pareil : il ne garde pas les données des administrations — il garantit qu'elles sont vraies, avec une trace que personne ne peut effacer.</p>
-      <p><strong>Côté argent :</strong> chaque salaire qui n'arrive pas à la mauvaise personne, c'est de l'argent public qui reste dans les caisses — mois après mois. Chaque faux diplôme arrêté, c'est un poste donné au mérite.</p>
-      <p><strong>Côté citoyens :</strong> l'agent honnête est payé en entier et à temps, parce que son identité est prouvée une fois pour toutes. Le candidat honnête ne perd plus sa place face à un faux diplôme.</p>
-      <p><strong>Le pilote proposé :</strong> commencer petit, sur un seul service et des dossiers fictifs comme ceux-ci, mesurer les résultats — dossiers vérifiés, faux détectés, temps gagné — puis généraliser seulement après la preuve.</p>
+      <p class="notaire"><strong>GuiTrust, c'est le notaire du numérique.</strong> Un notaire ne garde pas votre maison : il certifie que la vente est vraie. GuiTrust fait pareil : il garantit que les documents sont vrais.</p>
+      <p>Chaque salaire qui n'arrive pas à la mauvaise personne, c'est de l'argent public qui reste dans les caisses — mois après mois. Chaque faux diplôme arrêté, c'est un poste donné au mérite. Et l'agent honnête, lui, est payé en entier et à temps.</p>
+      <p><strong>Le pilote proposé :</strong> commencer petit, sur un seul service, mesurer les résultats — puis généraliser seulement après la preuve.</p>
     </div>
 
     <div class="bilan-actions">
@@ -392,24 +379,21 @@
       nom:"Aïssatou Diallo", poste:"Candidate — Agent comptable",
       diplome:"Licence en comptabilité", etab:"Université Gamal Abdel Nasser, Conakry",
       annee:"2021", numero:"UGANC-2021-0482",
-      ok:true,
-      preuves:["Numéro retrouvé dans le registre officiel des diplômes","Université confirme la délivrance en 2021","Cachet numérique de l'université valide"]
+      ok:true
     },
     {
       id:"c2", initials:"MB", av:"a2",
       nom:"Mamadou Bah", poste:"Candidat — Agent comptable",
       diplome:"Master en droit public", etab:"Université Kofi Annan de Guinée",
       annee:"2022", numero:"UKAG-2022-1177",
-      ok:true,
-      preuves:["Numéro retrouvé dans le registre officiel des diplômes","Université confirme la délivrance en 2022","Cachet numérique de l'université valide"]
+      ok:true
     },
     {
       id:"c3", initials:"IC", av:"a3",
       nom:"Ibrahima Sory Camara", poste:"Candidat — Agent comptable",
       diplome:"Licence en informatique", etab:"Institut supérieur de technologie, Mamou",
       annee:"2020", numero:"ISTM-2020-0935",
-      ok:false,
-      preuves:["Numéro ISTM-2020-0935 introuvable dans le registre officiel","L'établissement confirme : aucun diplôme délivré à ce nom en 2020","Le cachet numérique ne correspond à aucun cachet officiel"]
+      ok:false
     }
   ];
 
@@ -418,25 +402,19 @@
       id:"p1", initials:"AD", av:"a1",
       nom:"Aïssatou Diallo", poste:"Agent comptable — recrutée lors du temps 1",
       montant:"2 850 000",
-      embauche:{ idn:"GN-ID-84 201 773", naissance:"12 mars 1998", diplome:"Licence en comptabilité — vérifié" },
-      presente:{ idn:"GN-ID-84 201 773", naissance:"12 mars 1998", diplome:"Licence en comptabilité — vérifié" },
-      ok:true, diffs:[]
+      ok:true
     },
     {
       id:"p2", initials:"MB", av:"a2",
       nom:"Mamadou Bah", poste:"Agent comptable — recruté lors du temps 1",
       montant:"3 100 000",
-      embauche:{ idn:"GN-ID-77 045 219", naissance:"3 juillet 1996", diplome:"Master en droit public — vérifié" },
-      presente:{ idn:"GN-ID-77 045 219", naissance:"3 juillet 1996", diplome:"Master en droit public — vérifié" },
-      ok:true, diffs:[]
+      ok:true
     },
     {
       id:"p3", initials:"FS", av:"a3",
-      nom:"Fatoumata Sylla", poste:"Agent administratif — dossier ancien, jamais vérifié",
+      nom:"Fatoumata Sylla", poste:"Agent administratif — dossier ancien",
       montant:"2 450 000",
-      embauche:{ idn:"GN-ID-63 882 410", naissance:"28 novembre 1990", diplome:"BTS en gestion — non vérifié à l'époque" },
-      presente:{ idn:"GN-ID-63 882 977", naissance:"28 novembre 1990", diplome:"BTS en gestion — non vérifié à l'époque" },
-      ok:false, diffs:["idn"]
+      ok:false
     }
   ];
 
@@ -462,9 +440,9 @@
         '<button class="btn" data-verify="'+c.id+'">'+shieldSvg+' Vérifier ce diplôme</button>' +
         '<div class="checking" id="chk-'+c.id+'">' +
           '<ul class="check-steps">' +
-            '<li><span class="ic"></span>Interrogation du registre officiel des diplômes…</li>' +
-            '<li><span class="ic"></span>Demande de confirmation à l\'établissement…</li>' +
-            '<li><span class="ic"></span>Contrôle du cachet numérique…</li>' +
+            '<li><span class="ic"></span>Vérification du diplôme…</li>' +
+            '<li><span class="ic"></span>Vérification du diplôme…</li>' +
+            '<li><span class="ic"></span>Vérification du diplôme…</li>' +
           '</ul><div class="bar"><i id="bar-'+c.id+'"></i></div>' +
         '</div>' +
         '<div class="verdict" id="vrd-'+c.id+'"></div>' +
@@ -475,23 +453,7 @@
 
   /* ---------- Construction des cartes paie ---------- */
   var cards2 = document.getElementById("cards2");
-  function idRows(ref, pres, diffs){
-    function row(label, key){
-      var isDiff = diffs.indexOf(key) !== -1;
-      return '<div><dt>'+label+'</dt><dd class="'+(isDiff ? "diff" : "")+'">'+pres[key]+'</dd></div>';
-    }
-    return row;
-  }
   agents.forEach(function(a){
-    var r = idRows(a.embauche, a.presente, []); // lignes référence
-    var embaucheHtml =
-      '<div><dt>N° d\'identité</dt><dd>'+a.embauche.idn+'</dd></div>' +
-      '<div><dt>Naissance</dt><dd>'+a.embauche.naissance+'</dd></div>' +
-      '<div><dt>Diplôme</dt><dd>'+a.embauche.diplome+'</dd></div>';
-    var presenteHtml =
-      '<div><dt>N° d\'identité</dt><dd data-field="idn">'+a.presente.idn+'</dd></div>' +
-      '<div><dt>Naissance</dt><dd data-field="naissance">'+a.presente.naissance+'</dd></div>' +
-      '<div><dt>Diplôme</dt><dd data-field="diplome">'+a.presente.diplome+'</dd></div>';
     var card = el(
       '<article class="paycard" id="card-'+a.id+'">' +
         '<div class="pay-top">' +
@@ -499,17 +461,13 @@
           '<div class="who"><h3>'+a.nom+'</h3><p class="poste">'+a.poste+'</p></div>' +
           '<div class="amount"><div class="lbl">Salaire du mois</div><div class="val">'+a.montant+' <small>GNF</small></div></div>' +
         '</div>' +
-        '<div class="compare">' +
-          '<div class="idbox"><h4>Identité vérifiée à l\'embauche</h4><dl>'+embaucheHtml+'</dl></div>' +
-          '<div class="vs" aria-hidden="true">= ?</div>' +
-          '<div class="idbox"><h4>Identité présentée au paiement</h4><dl>'+presenteHtml+'</dl></div>' +
-        '</div>' +
-        '<div class="pay-actions"><button class="btn" data-pay="'+a.id+'">'+shieldSvg+' Vérifier l\'identité et payer</button></div>' +
+        '<p class="pay-note">Cette personne se présente pour recevoir son salaire.</p>' +
+        '<div class="pay-actions"><button class="btn" data-pay="'+a.id+'">'+shieldSvg+' Vérifier et payer</button></div>' +
         '<div class="checking" id="chk-'+a.id+'">' +
           '<ul class="check-steps">' +
-            '<li><span class="ic"></span>Lecture de l\'identité présentée…</li>' +
-            '<li><span class="ic"></span>Comparaison avec l\'identité vérifiée à l\'embauche…</li>' +
-            '<li><span class="ic"></span>Décision de paiement…</li>' +
+            '<li><span class="ic"></span>Vérification de la personne…</li>' +
+            '<li><span class="ic"></span>Vérification de la personne…</li>' +
+            '<li><span class="ic"></span>Vérification de la personne…</li>' +
           '</ul><div class="bar"><i id="bar-'+a.id+'"></i></div>' +
         '</div>' +
         '<div class="verdict" id="vrd-'+a.id+'"></div>' +
@@ -545,9 +503,7 @@
     v.className = "verdict on " + (ok ? "good" : "bad");
     v.innerHTML = '<div class="v-head">' + (ok ? checkSvg : crossSvg) + title + '</div>' + bodyHtml;
   }
-  function listHtml(items){
-    return "<ul>" + items.map(function(t){ return "<li>"+t+"</li>"; }).join("") + "</ul>";
-  }
+
 
   /* ---------- Temps 1 : logique ---------- */
   var done1 = 0;
@@ -563,10 +519,10 @@
         card.classList.add(c.ok ? "ok" : "ko");
         if(c.ok){
           showVerdict(id, true, "Diplôme authentique",
-            "<p>Ce diplôme est vrai. Le candidat peut être recruté en toute confiance.</p>" + listHtml(c.preuves));
+            "<p>Ce diplôme est vrai. Le candidat peut être recruté en toute confiance.</p>");
         } else {
           showVerdict(id, false, "Diplôme faux — dossier rejeté",
-            "<p>Ce diplôme n'existe pas. Sans vérification, ce candidat aurait pu être recruté sur un mensonge, à la place d'un candidat honnête.</p>" + listHtml(c.preuves));
+            "<p>Ce diplôme n'existe pas. Sans vérification, ce candidat aurait pu être recruté sur un mensonge, à la place d'un candidat honnête.</p>");
         }
         done1++;
         document.getElementById("counter1").innerHTML = "Dossiers vérifiés : <b>"+done1+" / 3</b>";
@@ -590,18 +546,12 @@
         btn.style.display = "none";
         var card = document.getElementById("card-"+id);
         card.classList.add(a.ok ? "ok" : "ko");
-        if(!a.ok){
-          a.diffs.forEach(function(f){
-            var dd = card.querySelector('dd[data-field="'+f+'"]');
-            if(dd) dd.classList.add("diff");
-          });
-        }
         if(a.ok){
-          showVerdict(id, true, "Identité confirmée — salaire payé",
-            "<p>L'identité présentée correspond à l'identité vérifiée à l'embauche. Le salaire de <strong>"+a.montant+" GNF</strong> est versé à la bonne personne, avec une confirmation tracée.</p>");
+          showVerdict(id, true, "C'est la bonne personne — salaire payé",
+            "<p>Le salaire de <strong>"+a.montant+" GNF</strong> est versé à la bonne personne.</p>");
         } else {
-          showVerdict(id, false, "Salaire bloqué — identité non conforme",
-            "<p>Le numéro d'identité présenté (<strong>"+a.presente.idn+"</strong>) ne correspond pas à celui vérifié à l'embauche (<strong>"+a.embauche.idn+"</strong>). Le paiement de <strong>"+a.montant+" GNF</strong> ne part pas : l'argent est protégé et le dossier est transmis au contrôle, jusqu'à confirmation de la vraie personne.</p>");
+          showVerdict(id, false, "Salaire bloqué — ce n'est pas la bonne personne",
+            "<p>Le paiement de <strong>"+a.montant+" GNF</strong> ne part pas. L'argent est protégé, en attendant la vraie personne.</p>");
         }
         done2++;
         document.getElementById("counter2").innerHTML = "Salaires traités : <b>"+done2+" / 3</b>";
