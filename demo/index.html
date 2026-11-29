@@ -198,6 +198,7 @@
   .verdict.good .v-head{color:var(--green)}
   .verdict.bad{background:var(--red-soft);border:1.5px solid var(--red)}
   .verdict.bad .v-head{color:var(--red)}
+  .verdict p.transmis{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 
   /* ---------- Phase paie ---------- */
   .paycard{
@@ -522,7 +523,7 @@
             "<p>Ce diplôme est vrai. Le candidat peut être recruté en toute confiance.</p>");
         } else {
           showVerdict(id, false, "Diplôme faux — dossier rejeté",
-            "<p>Ce diplôme n'existe pas. Sans vérification, ce candidat aurait pu être recruté sur un mensonge, à la place d'un candidat honnête.</p>");
+            "<p>Ce diplôme n'existe pas. Sans vérification, ce candidat aurait pu être recruté sur un mensonge, à la place d'un candidat honnête.</p><p class=\"transmis\">Dossier transmis à l'administration compétente, qui vérifie et décide. La personne peut contester.</p>");
         }
         done1++;
         document.getElementById("counter1").innerHTML = "Dossiers vérifiés : <b>"+done1+" / 3</b>";
@@ -551,7 +552,7 @@
             "<p>Le salaire de <strong>"+a.montant+" GNF</strong> est versé à la bonne personne.</p>");
         } else {
           showVerdict(id, false, "Salaire bloqué — ce n'est pas la bonne personne",
-            "<p>Le paiement de <strong>"+a.montant+" GNF</strong> ne part pas. L'argent est protégé, en attendant la vraie personne.</p>");
+            "<p>Le paiement de <strong>"+a.montant+" GNF</strong> ne part pas. L'argent est protégé, en attendant la vraie personne.</p><p class=\"transmis\">Dossier transmis à l'administration compétente, qui vérifie et décide. La personne peut contester.</p>");
         }
         done2++;
         document.getElementById("counter2").innerHTML = "Salaires traités : <b>"+done2+" / 3</b>";
