@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuiTrust · Le faux dépôt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f0; --ink:#0f1c15; --soft:#5a645e; --mute:#8b928d; --line:#e2e1d9; --card:#fff;
+  --g:#009460; --gd:#06603f; --gs:#e4f4ec; --deep:#08241a;
+  --r:#c8102e; --rs:#fde9ec; --y:#fcd116;
+  --font:"Archivo","Inter","Segoe UI",-apple-system,Roboto,sans-serif;
+  --sh:0 1px 2px rgba(15,28,21,.04),0 10px 30px rgba(15,28,21,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.in{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* ===== NAV ===== */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+nav.top .in{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav.top.solid{background:rgba(246,245,240,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.01em;color:#fff;transition:.3s}
+.logo svg{width:28px;height:33px}
+nav.top.solid .logo{color:var(--ink)}
+.links{display:flex;gap:30px;font-size:15px;font-weight:600;color:rgba(255,255,255,.75)}
+.links a:hover{color:#fff}
+nav.top.solid .links{color:var(--soft)} nav.top.solid .links a:hover{color:var(--ink)}
+@media (max-width:760px){.links{display:none}}
+
+/* ===== HERO ===== */
+.hero{background:radial-gradient(1200px 600px at 80% -10%,#0f4a33 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0c3a28 0%,transparent 60%),var(--deep);color:#fff;padding:150px 0 110px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#CE1126 0 33.3%,#FCD116 33.3% 66.6%,#009460 66.6%)}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+@media (max-width:980px){.hero .grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9fe0bf;background:rgba(0,148,96,.16);border:1px solid rgba(0,148,96,.35);padding:7px 14px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.2)}
+.hero h1{font-size:clamp(48px,7vw,96px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin-top:22px}
+.hero h1 span{color:#3ddc97}
+.hero .lead{font-size:clamp(19px,1.8vw,23px);line-height:1.5;color:rgba(255,255,255,.78);margin-top:24px;max-width:34em}
+.hero .lead b{color:#fff}
+.cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.b{height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:10px;transition:transform .2s,box-shadow .2s,background .2s}
+.b:hover{transform:translateY(-2px)}
+.b.pri{background:var(--g);color:#fff;box-shadow:0 10px 30px rgba(0,148,96,.35)}
+.b.pri:hover{background:#00a86c}
+.b.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.b.ghost:hover{border-color:#fff}
+.b.dark{background:var(--ink);color:#fff}
+.b.line{border:1.5px solid var(--line);color:var(--soft);background:#fff}
+.b.line:hover{color:var(--ink);border-color:#c9c8bf}
+.hcards{display:flex;flex-direction:column;gap:14px}
+.hc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;backdrop-filter:blur(6px)}
+.hc .n{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.hc b{display:block;font-size:17px;margin-bottom:3px}
+.hc span{font-size:15px;color:rgba(255,255,255,.7);line-height:1.45}
+
+/* ===== SECTION DÉMO ===== */
+section{scroll-margin-top:72px}
+.demo{padding:96px 0 90px}
+.sh{text-align:center;max-width:760px;margin:0 auto 40px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.sh h2{font-size:clamp(34px,4vw,52px);font-weight:900;letter-spacing:-.035em;line-height:1.03;margin-top:12px}
+.sh p{font-size:19px;color:var(--soft);margin-top:14px;line-height:1.5}
+
+.switch{display:flex;justify-content:center;margin-bottom:26px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--sh);position:relative}
+.seg button{white-space:nowrap;position:relative;z-index:1;padding:13px 30px;border-radius:999px;font-weight:700;font-size:16px;color:var(--soft);transition:color .3s;display:flex;align-items:center;gap:9px}
+.seg button i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.5}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg button[aria-pressed="true"] i{opacity:1;background:#fff}
+.seg .knob{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--ink);transition:left .35s cubic-bezier(.3,.9,.3,1),width .35s,background .35s}
+.gtm .seg .knob{background:var(--g)}
+
+.board{background:var(--card);border-radius:32px;box-shadow:var(--sh);border:1px solid var(--line);padding:30px 34px;display:grid;grid-template-columns:auto 1fr 320px;gap:40px;align-items:start}
+@media (max-width:1180px){.board{grid-template-columns:auto 1fr}.journal{grid-column:1 / -1}}
+@media (max-width:820px){.seg button{padding:12px 18px;font-size:15px}.in{padding:0 18px}.board{grid-template-columns:1fr;justify-items:center;padding:22px 16px}.story,.journal{width:100%}}
+
+/* progression */
+.prog{display:flex;gap:6px;margin-bottom:28px}
+.prog div{flex:1}
+.prog .bar{height:5px;border-radius:5px;background:#ecebe4;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .5s}
+.gtm .prog .bar i{background:var(--g)}
+.prog .lb{font-size:12px;font-weight:700;color:var(--mute);margin-top:8px;letter-spacing:.02em}
+.prog .cur .lb{color:var(--ink)}
+.prog .done .bar i,.prog .cur .bar i{width:100%}
+
+.story{padding-top:6px;min-width:0}
+.mtag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#efeee8;color:var(--soft)}
+.gtm .mtag{background:var(--gs);color:var(--gd)}
+.story h3{font-size:clamp(30px,3vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:16px}
+.story h3.red{color:var(--r)} .story h3.green{color:var(--g)}
+.story .txt{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:#3c4640;margin-top:14px;min-height:5em}
+.story .txt b{color:var(--ink)}
+.ctrl{display:flex;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.ctrl .b{height:52px;font-size:16px}
+.ctrl .b.pri{box-shadow:0 8px 20px rgba(0,148,96,.28)}
+.iconb{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:20px;background:#fff}
+.iconb:hover{color:var(--ink);border-color:#c9c8bf}
+.iconb:disabled{opacity:.35;cursor:default}
+.hint{font-size:13px;color:var(--mute)}
+@media (max-width:820px){.hint{display:none}}
+
+/* journal */
+.journal{background:#f8f8f4;border:1px solid var(--line);border-radius:24px;padding:20px 20px 14px;display:flex;flex-direction:column;min-height:0}
+#jlist{overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin}
+.jh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.jh b{font-size:15px;display:flex;align-items:center;gap:9px}
+.jh b svg{width:20px;height:24px}
+.live{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:6px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--g);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.jsub{font-size:13px;color:var(--mute);margin-bottom:14px;line-height:1.4}
+.ent{position:relative;padding:0 0 14px 22px;animation:enter .45s cubic-bezier(.2,.9,.3,1.1)}
+.ent:before{content:"";position:absolute;left:5px;top:16px;bottom:-2px;width:2px;background:#e2e1d9}
+.ent:last-child:before{display:none}
+.ent .dot{position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:#c9c8bf;border:2px solid #f8f8f4;box-shadow:0 0 0 1.5px #c9c8bf}
+.ent.ko .dot{background:var(--r);box-shadow:0 0 0 1.5px var(--r)}
+.ent.ok .dot{background:var(--g);box-shadow:0 0 0 1.5px var(--g)}
+.ent.go .dot{background:var(--y);box-shadow:0 0 0 1.5px #d9b300}
+.ent .t{font-size:11.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.ent .w{font-size:14.5px;font-weight:700;margin-top:2px;line-height:1.3}
+.ent .res{font-size:13.5px;margin-top:3px;line-height:1.4;color:var(--soft)}
+.ent.ko .res{color:var(--r);font-weight:600}
+.ent.ok .res{color:var(--gd);font-weight:600}
+.ent.go .res{color:#8a6d00;font-weight:600}
+.ent.none .w{color:var(--mute)} .ent.none .res{color:var(--mute);font-style:italic}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.jempty{font-size:14px;color:var(--mute);padding:10px 0 4px;line-height:1.5}
+
+/* ===== TÉLÉPHONE ===== */
+.phonebox{width:330px;height:680px;position:relative;flex:none}
+.phonebox .phone{position:absolute;top:0;left:50%;transform-origin:top center;transform:translateX(-50%) scale(var(--k,1))}
+.phone{width:330px;height:680px;border-radius:52px;background:#0c0e0d;padding:11px;box-shadow:0 40px 80px -20px rgba(15,28,21,.45),0 0 0 1.5px #2b2f2d inset,0 0 0 1px #000}
+.screen{width:100%;height:100%;border-radius:42px;background:#f7f7f5;overflow:hidden;position:relative}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:100px;height:29px;border-radius:20px;background:#0c0e0d;z-index:20}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 7px;font-size:14px;font-weight:700;z-index:15}
+.view{position:absolute;inset:0;padding-top:50px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.view.on{opacity:1;pointer-events:auto}
+
+.home{background:linear-gradient(165deg,#1d5a40,#0c2c20 55%,#081f17);color:#fff}
+.home .clock{text-align:center;font-size:76px;font-weight:300;letter-spacing:-.03em;margin-top:30px;line-height:1}
+.home .date{text-align:center;font-size:16px;opacity:.8;margin-top:6px}
+.widget{margin:30px 16px 0;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:22px;padding:16px 18px}
+.widget .l{font-size:11.5px;opacity:.75;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.widget .v{font-size:29px;font-weight:800;margin-top:4px}
+.notif{margin:14px 10px 0;background:rgba(250,250,248,.97);color:var(--ink);border-radius:20px;padding:12px 13px;display:flex;gap:10px;transform:translateY(-150%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.notif.on{transform:none;opacity:1}
+.notif .ic{width:36px;height:36px;border-radius:9px;background:#2f9e5d;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px}
+.notif .t{font-size:13px;font-weight:700;display:flex;justify-content:space-between}
+.notif .t span{font-weight:500;color:#888}
+.notif .m{font-size:13px;line-height:1.35;margin-top:2px}
+.notif .flag{display:none;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--r)}
+.gt .notif .flag{display:block}
+
+.thead{padding:4px 16px 12px;border-bottom:1px solid #e6e6e1;text-align:center}
+.thead .av{width:44px;height:44px;border-radius:50%;background:#c4c9c5;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:14px}
+.thead b{font-size:14px}
+.thread{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ts{text-align:center;font-size:11px;color:#8a8f8b;margin:8px 0 4px}
+.bub{background:#e7e7e3;border-radius:18px 18px 18px 6px;padding:11px 14px;font-size:14.5px;line-height:1.4;max-width:86%}
+.bub b{font-weight:800}
+.seal{display:none;align-items:center;gap:6px;font-size:12px;font-weight:700;margin:3px 0 2px 4px}
+.gt .seal{display:inline-flex}
+.seal.ok{color:var(--g)} .seal.ko{color:var(--r)}
+.seal i{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:10px}
+.seal.ok i{background:var(--g)} .seal.ko i{background:var(--r)}
+.bub.new{animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+.gt .bub.new{box-shadow:0 0 0 2px var(--r)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+
+.callv{background:linear-gradient(180deg,#2c302e,#141615);color:#fff;align-items:center;padding-top:76px}
+.callv .ava{width:92px;height:92px;border-radius:50%;background:#4a4f4c;display:flex;align-items:center;justify-content:center}
+.callv .ava svg{width:52px;fill:#8c918e}
+.callv .who{font-size:27px;font-weight:600;margin-top:18px}
+.callv .num{font-size:15px;opacity:.65;margin-top:5px}
+.callv .st{font-size:15px;opacity:.85;margin-top:9px;font-variant-numeric:tabular-nums}
+.callv .gtf{display:none;margin-top:12px;font-size:12px;font-weight:700;background:rgba(200,16,46,.22);color:#ff9eac;padding:6px 12px;border-radius:999px}
+.gt .callv .gtf{display:inline-block}
+.lines{margin-top:28px;width:84%;display:flex;flex-direction:column;gap:10px}
+.line{background:rgba(255,255,255,.1);border-radius:16px;padding:12px 15px;font-size:15.5px;line-height:1.35;opacity:0;transform:translateY(8px);transition:.4s}
+.line.on{opacity:1;transform:none}
+.line small{display:block;font-size:10.5px;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.hang{margin-top:auto;margin-bottom:52px;width:68px;height:68px;border-radius:50%;background:#e5383b;display:flex;align-items:center;justify-content:center}
+.hang svg{width:30px;fill:#fff;transform:rotate(135deg)}
+
+.app{background:#fff}
+.apph{padding:8px 20px 14px;font-weight:800;font-size:22px;border-bottom:1px solid #eee}
+.apph small{display:block;font-size:13px;font-weight:500;color:#8a8f8b;margin-bottom:2px}
+.field{padding:15px 20px;border-bottom:1px solid #f0f0ec}
+.field .l{font-size:11.5px;color:#8a8f8b;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.field .v{font-size:18px;font-weight:700;margin-top:4px}
+.field .v.big{font-size:31px;font-weight:800}
+.field .note{font-size:13px;color:#8a8f8b;margin-top:3px}
+.sendbtn{margin:auto 20px 32px;height:56px;border-radius:16px;background:var(--ink);color:#fff;font-size:18px;font-weight:700}
+
+.center{align-items:center;justify-content:center;text-align:center;padding:50px 26px 0}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid #e4e4de;border-top-color:var(--ink);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rc-ic{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;margin-bottom:18px}
+.rc h4{font-size:22px;font-weight:800}
+.rc .amt{font-size:33px;font-weight:900;margin:10px 0 4px}
+.rc p{font-size:15px;color:#5f6662;line-height:1.45}
+.rc .bal{margin-top:20px;background:#f0f0ec;border-radius:14px;padding:12px 16px;font-size:14px;width:100%}
+.rc .bal b{font-size:18px;display:block;margin-top:2px}
+
+.check{background:#fff}
+.ckh{display:flex;align-items:center;gap:10px;padding:6px 18px 13px;border-bottom:1px solid #eee}
+.ckh svg{width:24px;height:28px}
+.ckh b{font-size:16.5px}
+.ckh small{display:block;font-size:12px;color:#8a8f8b;font-weight:500}
+.rows{padding:4px 18px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f1f1ed;opacity:.3;transition:opacity .3s}
+.row.on{opacity:1}
+.row .ri{width:26px;height:26px;flex:none;border-radius:50%;border:3px solid #e2e2dc;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:transparent}
+.row.busy .ri{border-top-color:var(--g);animation:sp .7s linear infinite}
+.row.ko .ri{background:var(--r);border-color:var(--r);color:#fff;animation:none}
+.row .rt{flex:1;font-size:13px;line-height:1.3;color:#6c736f}
+.row .rt b{display:block;font-size:14px;color:var(--ink)}
+.row .rr{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--r);text-transform:uppercase;opacity:0;transition:.3s;text-align:right}
+.row.ko .rr{opacity:1}
+.verdict{margin:12px 16px 0;border:2px solid var(--r);background:var(--rs);border-radius:16px;padding:15px;position:relative;opacity:0;transform:translateY(10px);transition:.45s}
+.verdict.on{opacity:1;transform:none}
+.verdict h5{color:var(--r);font-size:18px;font-weight:800}
+.verdict p{font-size:13.5px;line-height:1.42;margin-top:6px}
+.stamp{position:absolute;top:-15px;right:12px;transform:rotate(-6deg) scale(1.7);opacity:0;color:var(--r);border:3px solid var(--r);border-radius:6px;padding:3px 9px;font-weight:900;font-size:13.5px;letter-spacing:.08em;background:#fff;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.verdict.on .stamp{transform:rotate(-6deg) scale(1);opacity:1;transition-delay:.35s}
+.acts{margin:13px 16px 0;display:flex;flex-direction:column;gap:6px;opacity:0;transition:.4s}
+.acts.on{opacity:1}
+.acts .p{height:50px;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:16px}
+.acts .s{height:34px;font-size:13.5px;color:#6c736f;font-weight:600;text-decoration:underline}
+
+/* ===== COMMENT ===== */
+.how{padding:100px 0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px;position:relative}
+@media (max-width:900px){.steps3{grid-template-columns:1fr;gap:18px}}
+.st3{padding:0 28px 0 0;position:relative}
+.st3 .time{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--g);font-variant-numeric:tabular-nums}
+.st3 .time i{width:14px;height:14px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px var(--gs)}
+.st3 .rail{height:2px;background:linear-gradient(90deg,var(--g),#cfe9dc);margin:16px 0 22px}
+@media (max-width:900px){.st3 .rail{display:none}}
+.st3 h4{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.st3 p{font-size:16.5px;line-height:1.55;color:#4a544e;margin-top:10px}
+.st3 .q{margin-top:16px;background:var(--bg);border-radius:14px;padding:13px 15px;font-size:15px;line-height:1.45}
+.st3 .q b{color:var(--g)}
+.nots{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.nots{grid-template-columns:1fr}}
+.nots div{border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-size:15.5px;line-height:1.45;color:#4a544e;display:flex;gap:12px;align-items:flex-start}
+.nots div:before{content:"✕";flex:none;width:26px;height:26px;border-radius:50%;background:#f1f0ea;color:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.nots b{color:var(--ink)}
+
+/* ===== DIFFÉRENCE ===== */
+.diff{padding:100px 0 90px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+.tile{border-radius:28px;padding:36px 36px 32px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.tile .k{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.tile .n{font-size:clamp(44px,5.4vw,72px);font-weight:900;letter-spacing:-.04em;margin-top:10px;line-height:1}
+.tile p{font-size:18px;line-height:1.5;color:#46504a;margin-top:14px}
+.tile.bad .n{color:var(--r)}
+.tile.good{background:linear-gradient(160deg,#0b3a28,var(--deep));border:0;color:#fff}
+.tile.good .k{color:#9fe0bf} .tile.good .n{color:#3ddc97} .tile.good p{color:rgba(255,255,255,.8)}
+.close{text-align:center;margin-top:70px}
+.close .role{font-size:20px;color:#3c4640;line-height:1.55}
+.close .role b{color:var(--ink)}
+.motto{margin-top:34px;font-size:clamp(30px,3.6vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.08}
+.flag3{display:flex;justify-content:center;margin-top:24px}
+.flag3 span{width:52px;height:6px}
+.close .cta{justify-content:center;margin-top:36px}
+
+footer{background:var(--deep);color:rgba(255,255,255,.6);padding:34px 0;font-size:13.5px;line-height:1.6}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:17px}
+footer kbd{font-family:inherit;background:rgba(255,255,255,.1);border-radius:5px;padding:1px 6px;color:#fff;font-size:12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <clipPath id="sh"><path d="M50 4 L94 17 V58 C94 87 75 106 50 117 C25 106 6 87 6 58 V17 Z"/></clipPath>
+  <symbol id="gt" viewBox="0 0 100 118"><g clip-path="url(#sh)"><rect width="34" height="120" fill="#CE1126"/><rect x="34" width="32" height="120" fill="#FCD116"/><rect x="66" width="34" height="120" fill="#009460"/></g><circle cx="50" cy="50" r="11.5" fill="#1A1A1A"/><path d="M44.2 55 L55.8 55 L58.6 83 L41.4 83 Z" fill="#1A1A1A"/></symbol>
+</defs></svg>
+
+<nav class="top" id="nav"><div class="in">
+  <a href="#top" class="logo"><svg><use href="#gt"/></svg>GuiTrust</a>
+  <div class="links"><a href="#demo">La démo</a><a href="#comment">Comment ça marche</a><a href="#difference">La différence</a></div>
+</div></nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top"><div class="in grid">
+  <div>
+    <span class="eyebrow"><i></i>Démonstration · scène fictive</span>
+    <h1>Le faux<br>dépôt<span>.</span></h1>
+    <p class="lead">Un SMS annonce de l'argent. Un appel presse de le renvoyer. <b>Il suffit d'un SMS et d'un appel pour qu'on renvoie son propre argent à un inconnu.</b> Voyez ce qui change quand la vérification passe avant le transfert.</p>
+    <div class="cta">
+      <a href="#demo" class="b pri" id="heroStart">Lancer la démo&nbsp;&nbsp;↓</a>
+      <a href="#comment" class="b ghost">Comment ça marche</a>
+    </div>
+  </div>
+  <div class="hcards">
+    <div class="hc"><span class="n" style="background:rgba(206,17,38,.2);color:#ff8a99">1</span><div><b>Le message crée la croyance</b><span>Un SMS imite parfaitement ceux de l'opérateur.</span></div></div>
+    <div class="hc"><span class="n" style="background:rgba(252,209,22,.18);color:#fcd116">2</span><div><b>L'appel crée l'urgence</b><span>« Je me suis trompé de numéro, renvoie vite. »</span></div></div>
+    <div class="hc"><span class="n" style="background:rgba(0,148,96,.25);color:#3ddc97">3</span><div><b>GuiTrust vérifie avant l'envoi</b><span>Trois faits contrôlés en quelques secondes.</span></div></div>
+  </div>
+</div></header>
+
+<!-- ===== DÉMO ===== -->
+<section class="demo" id="demo"><div class="in" id="app">
+  <div class="sh">
+    <span class="kick">La démo</span>
+    <h2>Même arnaque. Deux issues.</h2>
+    <p>Jouez la scène telle qu'elle se passe aujourd'hui, puis rejouez-la avec GuiTrust.</p>
+  </div>
+  <div class="switch"><div class="seg" id="seg">
+    <span class="knob" id="knob"></span>
+    <button data-mode="today" aria-pressed="true"><i></i>Aujourd'hui</button>
+    <button data-mode="guitrust" aria-pressed="false"><i></i>Avec GuiTrust</button>
+  </div></div>
+
+  <div class="board">
+    <!-- TÉLÉPHONE -->
+    <div class="phonebox" id="phonebox"><div class="phone"><div class="screen" id="screen">
+      <div class="island"></div>
+      <div class="sbar" id="sbar"><span>09:41</span><span>4G ▮▮▮</span></div>
+
+      <div class="view home on" id="v-home">
+        <div class="clock">09:41</div>
+        <div class="date">Mercredi 2 décembre</div>
+        <div class="notif" id="notif">
+          <div class="ic">MM</div>
+          <div style="flex:1">
+            <div class="t">Mobile Money <span>maintenant</span></div>
+            <div class="m">Dépôt de 250 000 GNF reçu sur votre compte. Nouveau solde : 662 500 GNF.</div>
+            <div class="flag">⚠ Message non certifié par votre opérateur</div>
+          </div>
+        </div>
+        <div class="widget"><div class="l">Solde Mobile Money</div><div class="v">412 500 GNF</div></div>
+      </div>
+
+      <div class="view" id="v-sms">
+        <div class="thead"><div class="av">MM</div><b>Mobile Money</b></div>
+        <div class="thread">
+          <div class="ts">Hier 18:12</div>
+          <div class="bub">Retrait de <b>50 000 GNF</b> effectué. Nouveau solde : 412 500 GNF.</div>
+          <span class="seal ok"><i>✓</i>Certifié par votre opérateur</span>
+          <div class="ts">Aujourd'hui 09:41</div>
+          <div class="bub new">Dépôt de <b>250 000 GNF</b> reçu sur votre compte. Nouveau solde : 662 500 GNF.</div>
+          <span class="seal ko"><i>!</i>Non certifié · signature absente</span>
+        </div>
+      </div>
+
+      <div class="view callv" id="v-call">
+        <div class="ava"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg></div>
+        <div class="who">Numéro inconnu</div>
+        <div class="num">+224 6•• •• 47 12</div>
+        <div class="st" id="callst">Appel entrant…</div>
+        <div class="gtf">Identité de l'appelant non vérifiée</div>
+        <div class="lines">
+          <div class="line" id="l1"><small>L'appelant</small>Pardon, je me suis trompé de numéro en faisant mon dépôt.</div>
+          <div class="line" id="l2"><small>L'appelant</small>C'est l'argent de l'hôpital pour ma mère. Renvoie vite, s'il te plaît.</div>
+        </div>
+        <button class="hang" data-next aria-label="Raccrocher"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></button>
+      </div>
+
+      <div class="view app" id="v-transfer">
+        <div class="apph"><small>Mobile Money</small>Envoyer de l'argent</div>
+        <div class="field"><div class="l">Destinataire</div><div class="v">+224 6•• •• 47 12</div><div class="note">Contact inconnu · vous a appelé à 09:42</div></div>
+        <div class="field"><div class="l">Montant</div><div class="v big">250 000 GNF</div></div>
+        <div class="field"><div class="l">Motif</div><div class="v">Remboursement</div></div>
+        <button class="sendbtn" data-next>Envoyer</button>
+      </div>
+
+      <div class="view center" id="v-sending"><div class="spin"></div><p style="margin-top:18px;color:#6c736f">Envoi en cours…</p></div>
+
+      <div class="view center rc" id="v-sent">
+        <div class="rc-ic" style="background:var(--ink)">✓</div>
+        <h4>Transfert effectué</h4>
+        <div class="amt">250 000 GNF</div>
+        <p>envoyés au +224 6•• •• 47 12</p>
+        <div class="bal">Nouveau solde<b>162 500 GNF</b></div>
+        <p style="margin-top:16px;font-size:13px">Aucun dépôt n'avait été reçu.<br>C'était votre argent.</p>
+      </div>
+
+      <div class="view check" id="v-check">
+        <div class="ckh"><svg><use href="#gt"/></svg><div><b>Vérification GuiTrust</b><small>Avant l'envoi de 250 000 GNF</small></div></div>
+        <div class="rows">
+          <div class="row" id="r1"><div class="ri">✕</div><div class="rt"><b>Ce numéro vous a-t-il payé ?</b>Question à l'opérateur</div><div class="rr">Aucun<br>dépôt</div></div>
+          <div class="row" id="r2"><div class="ri">✕</div><div class="rt"><b>Le message de 09:41</b>Signature de l'opérateur</div><div class="rr">Non<br>certifié</div></div>
+          <div class="row" id="r3"><div class="ri">✕</div><div class="rt"><b>Le destinataire</b>+224 6•• •• 47 12</div><div class="rr">Identité non<br>vérifiée</div></div>
+        </div>
+        <div class="verdict" id="verdict">
+          <div class="stamp">INTROUVABLE</div>
+          <h5>✕ Dépôt non authentifié</h5>
+          <p>Ce numéro ne vous a jamais envoyé d'argent. Votre solde réel est de <b>412 500 GNF</b>.</p>
+        </div>
+        <div class="acts" id="acts">
+          <button class="p" data-next>Annuler le transfert</button>
+          <button class="s" id="anyway">Envoyer quand même</button>
+        </div>
+      </div>
+
+      <div class="view center rc" id="v-safe">
+        <div class="rc-ic" style="background:var(--g)">✓</div>
+        <h4>Transfert annulé</h4>
+        <div class="amt" style="color:var(--g)">0 GNF perdu</div>
+        <p>Votre argent n'a pas bougé.</p>
+        <div class="bal">Solde réel<b>412 500 GNF</b></div>
+      </div>
+      <div class="view center rc" id="v-anyway">
+        <div class="rc-ic" style="background:var(--ink)">✓</div>
+        <h4>Transfert effectué</h4>
+        <div class="amt">250 000 GNF</div>
+        <p>envoyés à votre demande, en connaissance de cause.</p>
+        <div class="bal">Nouveau solde<b>162 500 GNF</b></div>
+      </div>
+    </div></div></div>
+
+    <!-- RÉCIT -->
+    <div class="story">
+      <div class="prog" id="prog">
+        <div data-p="1"><div class="bar"><i></i></div><div class="lb">Le message</div></div>
+        <div data-p="2"><div class="bar"><i></i></div><div class="lb">L'appel</div></div>
+        <div data-p="3"><div class="bar"><i></i></div><div class="lb">Le transfert</div></div>
+        <div data-p="4"><div class="bar"><i></i></div><div class="lb">Le résultat</div></div>
+      </div>
+      <span class="mtag" id="mtag">Aujourd'hui</span>
+      <h3 id="h"></h3>
+      <div class="txt" id="txt"></div>
+      <div class="ctrl" id="ctrl"></div>
+    </div>
+
+    <!-- JOURNAL -->
+    <aside class="journal">
+      <div class="jh"><b id="jt"><svg><use href="#gt"/></svg>Journal GuiTrust</b><span class="live" id="live"><i></i>En direct</span></div>
+      <div class="jsub" id="js"></div>
+      <div id="jlist"></div>
+    </aside>
+  </div>
+</div></section>
+
+<!-- ===== COMMENT ===== -->
+<section class="how" id="comment"><div class="in">
+  <div class="sh">
+    <span class="kick">Comment ça marcherait</span>
+    <h2>Trois moments, une seule décision protégée</h2>
+    <p>Avec l'accord de l'opérateur, GuiTrust serait intégré aux messages et à l'application. Rien à installer, rien à apprendre.</p>
+  </div>
+  <div class="steps3">
+    <div class="st3">
+      <span class="time"><i></i>09:41 · À la réception</span><div class="rail"></div>
+      <h4>Le message est-il authentique ?</h4>
+      <p>Chaque message officiel de l'opérateur porterait une signature numérique. Le téléphone la vérifierait à l'arrivée.</p>
+      <div class="q">Signature absente : le message est marqué <b>non certifié</b>, immédiatement.</div>
+    </div>
+    <div class="st3">
+      <span class="time"><i></i>09:42 · Pendant l'appel</span><div class="rail"></div>
+      <h4>Qui appelle ?</h4>
+      <p>Le numéro serait rapproché de l'identité numérique. Un numéro sans identité vérifiée serait signalé comme tel.</p>
+      <div class="q">L'appelant est noté. C'est <b>ce même numéro</b> qui recevra le transfert.</div>
+    </div>
+    <div class="st3">
+      <span class="time"><i></i>09:44 · Avant l'envoi</span><div class="rail"></div>
+      <h4>Ce numéro vous a-t-il payé ?</h4>
+      <p>Un « remboursement » vers un numéro inconnu déclencherait le contrôle. GuiTrust poserait une seule question à l'opérateur, qui répondrait oui ou non.</p>
+      <div class="q">Réponse : <b>aucun dépôt</b> reçu de ce numéro. Le faux est démasqué avant le départ de l'argent.</div>
+    </div>
+  </div>
+  <div class="nots">
+    <div><span>GuiTrust <b>ne lit pas vos conversations</b> : il vérifie des signatures et pose des questions fermées.</span></div>
+    <div><span>GuiTrust <b>ne détient pas votre argent</b> : les fonds restent chez l'opérateur.</span></div>
+    <div><span>GuiTrust <b>ne lit pas les transactions</b> : il demande à l'opérateur de confirmer un fait précis, et l'opérateur répond oui ou non.</span></div>
+    <div><span>GuiTrust <b>ne décide pas à votre place</b> : il certifie les faits, vous gardez la main.</span></div>
+  </div>
+</div></section>
+
+<!-- ===== DIFFÉRENCE ===== -->
+<section class="diff" id="difference"><div class="in">
+  <div class="sh">
+    <span class="kick">La différence</span>
+    <h2>La même victime, le même jour</h2>
+  </div>
+  <div class="vs">
+    <div class="tile bad"><div class="k">Aujourd'hui</div><div class="n">−250 000 GNF</div><p>Le faux et le vrai se ressemblent. On découvre la fraude après, quand l'argent est parti pour toujours.</p></div>
+    <div class="tile good"><div class="k">Avec GuiTrust</div><div class="n">0 GNF perdu</div><p>Le faux est signalé dès la réception et démasqué avant l'envoi. Sans avoir à être méfiant.</p></div>
+  </div>
+  <div class="close">
+    <p class="role">GuiTrust ne remplace ni l'opérateur ni l'État.<br><b>Il certifie ce qui est vrai, au moment où cela compte.</b></p>
+    <p class="motto">Il n'y a pas de développement<br>sans fiabilité et sans confiance.</p>
+    <div class="flag3"><span style="background:#CE1126"></span><span style="background:#FCD116"></span><span style="background:#009460"></span></div>
+    <div class="cta"><a href="#demo" class="b dark" id="replay">Rejouer la démo</a></div>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <span class="logo" style="color:#fff"><svg style="width:22px;height:26px"><use href="#gt"/></svg>GuiTrust</span>
+  <span>Scène entièrement fictive : opérateur, numéros, montants et messages sont inventés.</span>
+  <span><kbd>→</kbd> avancer &nbsp; <kbd>←</kbd> revenir &nbsp; <kbd>R</kbd> recommencer</span>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var app=$('app'), screen=$('screen');
+  var S={mode:'today',i:0,ov:null,busy:false};
+  var T=[]; function later(f,ms){T.push(setTimeout(f,ms))}
+  function clr(){T.forEach(clearTimeout);T=[];clearInterval(S.ct)}
+
+  /* journal : [heure, quoi, résultat, classe] ; j = nombre d'entrées visibles */
+  var J_GT=[
+    ['09:41:03','Message reçu de « Mobile Money »','Signature de l\'opérateur absente : non certifié','ko'],
+    ['09:41:03','Avertissement affiché sur le téléphone','L\'utilisateur est prévenu dès la réception','go'],
+    ['09:42:10','Appel entrant du +224 6•• •• 47 12','Aucune identité vérifiée pour ce numéro','ko'],
+    ['09:44:31','Transfert préparé : 250 000 GNF vers ce même numéro','Motif « remboursement », contact inconnu : contrôle déclenché','go'],
+    ['09:44:32','Question à l\'opérateur : ce numéro vous a-t-il payé ?','Non. Aucun dépôt reçu de ce numéro.','ko'],
+    ['09:44:40','Transfert annulé par l\'utilisateur','0 GNF perdu','ok']
+  ];
+  var J_TODAY=[
+    ['09:41:03','Message reçu','Aucune vérification','none'],
+    ['09:42:10','Appel d\'un numéro inconnu','Aucune vérification','none'],
+    ['09:44:31','Transfert de 250 000 GNF','Aucune vérification','none'],
+    ['09:44:33','Argent envoyé','Irrécupérable','ko']
+  ];
+
+  var STEPS={
+    today:[
+      {v:'home',p:0,j:0,h:'Un mercredi ordinaire.',t:'Votre solde Mobile Money : <b>412 500 GNF</b>. Le téléphone vibre.'},
+      {v:'home',p:1,j:1,notif:1,h:'Un dépôt arrive.',t:'Une notification annonce <b>250 000 GNF</b> reçus sur votre compte.'},
+      {v:'sms',p:1,j:1,h:'Le message crée la croyance.',t:'Le message d\'hier était vrai. Celui d\'aujourd\'hui est faux. <b>Rien ne permet de les distinguer.</b>'},
+      {v:'call',p:2,j:2,call:1,h:'L\'appel crée l\'urgence.',t:'Une minute plus tard, un inconnu appelle. Il s\'est trompé de numéro. <b>Il faut renvoyer, vite.</b>'},
+      {v:'transfer',p:3,j:2,h:'Vous voulez bien faire.',t:'L\'argent n\'est pas à vous, alors vous le renvoyez. <b>Rien ne vous arrête.</b>'},
+      {v:'sending',p:3,j:3,auto:1,h:'Vous voulez bien faire.',t:'L\'argent n\'est pas à vous, alors vous le renvoyez. <b>Rien ne vous arrête.</b>'},
+      {v:'sent',p:4,j:4,red:1,h:'250 000 GNF perdus.',t:'Le dépôt n\'a jamais existé. <b>C\'était votre argent.</b> Un transfert mobile ne se récupère pas.',end:'today'}
+    ],
+    guitrust:[
+      {v:'home',p:0,j:0,h:'Le même mercredi.',t:'Même solde : <b>412 500 GNF</b>. Même téléphone. Cette fois, GuiTrust veille.'},
+      {v:'home',p:1,j:1,notif:1,h:'Vérifié dès l\'arrivée.',t:'Le message arrive à 09:41. <b>À la seconde même</b>, sa signature est contrôlée : elle est absente.'},
+      {v:'sms',p:1,j:2,h:'Le vrai porte un sceau.',t:'Les messages de votre opérateur sont certifiés. <b>Celui-ci ne l\'est pas</b>, et votre téléphone vous le dit.'},
+      {v:'call',p:2,j:3,call:1,h:'L\'appelant est noté.',t:'Même appel, même urgence. GuiTrust relève que ce numéro <b>n\'a aucune identité vérifiée</b>. Retenez-le.'},
+      {v:'transfer',p:3,j:4,h:'Le lien est fait.',t:'Vous préparez un « remboursement » <b>vers le numéro qui vient d\'appeler</b>. C\'est ce geste qui déclenche le contrôle.'},
+      {v:'check',p:3,j:5,check:1,h:'Une seule question décisive.',t:'« Ce numéro vous a-t-il envoyé de l\'argent ? » L'opérateur répond : <b>non</b>. <b>La décision reste la vôtre.</b>'},
+      {v:'safe',p:4,j:6,green:1,h:'0 GNF perdu.',t:'Le faux dépôt a été repéré à 09:41 et démasqué à 09:44. <b>Avant l\'envoi, pas après.</b>',end:'gt'}
+    ]
+  };
+  var ANYWAY={v:'anyway',p:4,j:5,h:'Vous avez décidé.',t:'Le contrôle vous a dit la vérité. <b>GuiTrust certifie les faits ; il ne décide pas à votre place.</b>',end:'gt'};
+
+  function cur(){return S.ov||STEPS[S.mode][S.i]}
+  function views(n){
+    document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+n)});
+    $('sbar').style.color=(n==='home'||n==='call')?'#fff':'#0f1c15';
+  }
+  function knob(){
+    var b=document.querySelector('.seg button[aria-pressed="true"]'), k=$('knob');
+    k.style.left=b.offsetLeft+'px'; k.style.width=b.offsetWidth+'px';
+  }
+  function journal(s){
+    var gt=S.mode==='guitrust', L=gt?J_GT:J_TODAY, list=$('jlist');
+    $('live').style.visibility=gt?'visible':'hidden';
+    $('js').textContent=gt?'Chaque vérification, au moment où elle a lieu.':'Aujourd\'hui, qui vérifie ? Personne.';
+    var n=s.j, rows=L.slice(0,n);
+    if (S.ov) rows=J_GT.slice(0,5).concat([['09:44:40','Envoi confirmé par l\'utilisateur','En connaissance de cause','go']]);
+    var prev=list.children.length, html='';
+    if (!rows.length) html='<div class="jempty">'+(gt?'En attente du premier événement…':'Rien à afficher.')+'</div>';
+    rows.forEach(function(r){html+='<div class="ent '+r[3]+'"><span class="dot"></span><div class="t">'+r[0]+'</div><div class="w">'+r[1]+'</div><div class="res">'+r[2]+'</div></div>'});
+    list.innerHTML=html;
+    setTimeout(function(){list.scrollTo({top:list.scrollHeight,behavior:'smooth'})},60);
+    // n'animer que les nouvelles entrées
+    Array.prototype.forEach.call(list.children,function(c,k){ if(k<prev && rows.length>=prev) c.style.animation='none'; });
+  }
+
+  function render(){
+    clr();
+    var s=cur(), gt=S.mode==='guitrust';
+    app.classList.toggle('gtm',gt); screen.classList.toggle('gt',gt);
+    document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===S.mode)});
+    knob(); views(s.v);
+
+    var n=$('notif'); n.classList.remove('on'); if(s.notif) later(function(){n.classList.add('on')},250);
+    if(s.v==='home' && !s.notif) n.classList.remove('on');
+
+    $('l1').classList.remove('on'); $('l2').classList.remove('on'); $('callst').textContent='Appel entrant…';
+    if(s.call){var sec=0;
+      later(function(){$('callst').textContent='00:00';S.ct=setInterval(function(){sec++;$('callst').textContent='00:'+String(sec).padStart(2,'0')},1000);$('l1').classList.add('on')},900);
+      later(function(){$('l2').classList.add('on')},2500);
+    }
+    if(s.auto) later(function(){S.i++;render()},1400);
+
+    ['r1','r2','r3'].forEach(function(r){$(r).className='row'});
+    $('verdict').classList.remove('on'); $('acts').classList.remove('on'); S.busy=false;
+    if(s.check){S.busy=true;
+      ['r1','r2','r3'].forEach(function(r,k){
+        later(function(){$(r).className='row on busy'},300+k*850);
+        later(function(){$(r).className='row on ko'},950+k*850);
+      });
+      later(function(){$('verdict').classList.add('on')},3450);
+      later(function(){$('acts').classList.add('on');S.busy=false},4100);
+    }
+
+    $('mtag').textContent=gt?'Avec GuiTrust':'Aujourd\'hui';
+    $('h').textContent=s.h; $('h').className=s.red?'red':(s.green?'green':'');
+    $('txt').innerHTML=s.t;
+    document.querySelectorAll('#prog > div').forEach(function(d){var v=+d.dataset.p;d.className=v===s.p?'cur':(v<s.p?'done':'')});
+    journal(s);
+
+    var c=$('ctrl'); c.innerHTML='';
+    var back=document.createElement('button'); back.className='iconb'; back.innerHTML='←'; back.setAttribute('aria-label','Étape précédente');
+    back.disabled=(S.i===0&&!S.ov); back.onclick=prev; c.appendChild(back);
+    if(s.end==='today'){
+      c.appendChild(B('Rejouer avec GuiTrust  →','b pri',function(){setMode('guitrust')}));
+    } else if(s.end==='gt'){
+      c.appendChild(B('Voir la différence  ↓','b pri',function(){$('difference').scrollIntoView({behavior:'smooth'})}));
+      c.appendChild(B('Recommencer','b line',function(){setMode('today')}));
+    } else if(!s.auto){
+      var lab=S.i===0?'Lancer la scène  →':(s.check?'Annuler le transfert  →':'Suivant  →');
+      c.appendChild(B(lab,gt?'b pri':'b dark',next));
+      var h=document.createElement('span'); h.className='hint'; h.textContent='ou touche →'; c.appendChild(h);
+    }
+  }
+  function B(l,cl,f){var b=document.createElement('button');b.className=cl;b.textContent=l;b.onclick=f;return b}
+
+  function next(){
+    var s=cur();
+    if(s.end){ if(s.end==='today') setMode('guitrust'); else $('difference').scrollIntoView({behavior:'smooth'}); return; }
+    if(s.auto||S.busy) return;
+    if(S.i<STEPS[S.mode].length-1){S.i++;render()}
+  }
+  function prev(){
+    if(S.ov){S.ov=null;render();return}
+    var i=S.i-1; while(i>0&&STEPS[S.mode][i].auto) i--;
+    if(i>=0){S.i=i;render()}
+  }
+  function toBoard(){var y=document.querySelector('.switch').getBoundingClientRect().top+window.scrollY-84;window.scrollTo({top:y,behavior:'smooth'})}
+  $('heroStart').addEventListener('click',function(e){e.preventDefault();toBoard()});
+  function setMode(m){
+    S.mode=m;S.i=0;S.ov=null;render();
+    toBoard();
+  }
+
+  document.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',next)});
+  $('anyway').addEventListener('click',function(){S.ov=ANYWAY;render()});
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
+  $('replay').addEventListener('click',function(e){e.preventDefault();setMode('today')});
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter')) return;
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();
+      var r=$('demo').getBoundingClientRect(); if(r.top>window.innerHeight*.5||r.bottom<200){toBoard();return}
+      next();}
+    else if(e.key==='ArrowLeft') prev();
+    else if(e.key==='r'||e.key==='R') setMode('today');
+  });
+
+  var nav=$('nav');
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll); onScroll();
+
+  function fit(){
+    var avail=window.innerHeight-250;
+    var k=window.innerWidth<=820?Math.min(1,(window.innerWidth-100)/330):Math.max(.62,Math.min(1,avail/680));
+    var pb=$('phonebox'); pb.style.setProperty('--k',k); pb.style.height=(680*k)+'px'; pb.style.width=(330*k)+'px';
+    var j=document.querySelector('.journal'); j.style.height=window.innerWidth>1180?(680*k)+'px':'auto';
+    knob();
+  }
+  window.addEventListener('resize',fit);
+  fit(); render();
+  if(document.fonts) document.fonts.ready.then(knob);
+})();
+</script>
+</body>
+</html>
